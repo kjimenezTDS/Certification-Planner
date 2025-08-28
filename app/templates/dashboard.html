@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">
+        <i class="fas fa-tachometer-alt"></i> Dashboard
+    </h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group me-2">
+            <a href="{{ url_for('main.skills') }}" class="btn btn-sm btn-outline-primary">
+                <i class="fas fa-plus"></i> Add Skills
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-cogs fa-2x"></i>
+                    <div class="ms-3">
+                        <div class="h4">{{ user_skills|length }}</div>
+                        <div>Active Skills</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-check-circle fa-2x"></i>
+                    <div class="ms-3">
+                        <div class="h4">{{ progress_stats.completed_steps }}</div>
+                        <div>Completed Steps</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-play-circle fa-2x"></i>
+                    <div class="ms-3">
+                        <div class="h4">{{ progress_stats.in_progress_steps }}</div>
+                        <div>In Progress</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-percentage fa-2x"></i>
+                    <div class="ms-3">
+                        <div class="h4">{{ "%.1f"|format(progress_stats.completion_percentage) }}%</div>
+                        <div>Completion Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-cogs"></i> My Skills</h5>
+            </div>
+            <div class="card-body">
+                {% if user_skills %}
+                <div class="row">
+                    {% for user_skill in user_skills %}
+                    <div class="col-md-6 mb-3">
+                        <div class="card skill-card">
+                            <div class="card-body">
+                                <h6 class="card-title">{{ user_skill.skill.name }}</h6>
+                                <p class="card-text">
+                                    <small class="text-muted">{{ user_skill.skill.category }}</small>
+                                </p>
+                                <div class="mb-2">
+                                    <span class="badge bg-secondary">{{ user_skill.proficiency_level }}</span>
+                                    <i class="fas fa-arrow-right mx-2"></i>
+                                    <span class="badge bg-primary">{{ user_skill.target_level }}</span>
+                                </div>
+                                <div class="progress progress-bar-custom">
+                                    <div class="progress-bar" role="progressbar" 
+                                         style="width: {% if user_skill.proficiency_level == 'Beginner' %}33{% elif user_skill.proficiency_level == 'Intermediate' %}66{% else %}100{% endif %}%">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-plus-circle fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">No skills added yet. Start by adding some skills to track your learning journey.</p>
+                    <a href="{{ url_for('main.skills') }}" class="btn btn-primary">Add Your First Skill</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-line"></i> Quick Progress</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Overall Progress</span>
+                        <span>{{ "%.0f"|format(progress_stats.completion_percentage) }}%</span>
+                    </div>
+                    <div class="progress progress-bar-custom">
+                        <div class="progress-bar bg-success" role="progressbar" 
+                             style="width: {{ progress_stats.completion_percentage }}%">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('main.learning_paths') }}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-route"></i> View Learning Paths
+                    </a>
+                    <a href="{{ url_for('main.progress') }}" class="btn btn-outline-info btn-sm">
+                        <i class="fas fa-chart-line"></i> Detailed Progress
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

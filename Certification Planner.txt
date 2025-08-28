@@ -1,0 +1,123 @@
+Certification Planner - Pre Claude planning prompt
+
+Got it 👍 Since you’ll use **SQLAlchemy** in Python, I’ll rewrite the whole plan as a **structured prompt** that you can feed into your own dev workflow or an AI coding assistant (like Cursor or Copilot) to help scaffold the app.
+
+---
+
+# 📝 Prompt for Building the Skill Development & Certification Tracking Web App
+
+You are an expert full-stack developer. I want to build a **web application** for a **tech company (25 developers)** where employees can register skills they want to improve (e.g., CSS, JavaScript, Python, OutSystems certifications). Based on their selected skills, each employee will receive course or certification suggestions.
+
+Each skill has a **learning path** made up of steps (courses, quizzes, exercises, exam registration, exam completion). Employees check off each step as they complete it. The app should allow progress tracking, skill recommendations, and admin-level reporting.
+
+---
+
+## 🔹 Tech Stack
+
+* **Frontend:** HTML5, CSS3, JavaScript
+* **Backend:** Python (Flask or Django)
+* **Database:** PostgreSQL (use **SQLAlchemy ORM**)
+* **Auth:** Basic login/registration (later extendable to SSO)
+* **Deployment:** Cloud-ready
+
+---
+
+## 🔹 Database Schema (SQLAlchemy Models)
+
+### `User`
+
+* `id` (PK)
+* `name`
+* `email`
+* `role` (admin, employee)
+* `department`
+* `date_joined`
+
+### `Skill`
+
+* `id` (PK)
+* `name` (e.g., Python, CSS, OutSystems Cert)
+* `category` (Frontend, Backend, Cloud, etc.)
+
+### `UserSkill`
+
+* `id` (PK)
+* `user_id` (FK → User)
+* `skill_id` (FK → Skill)
+* `proficiency_level` (Beginner, Intermediate, Advanced)
+* `target_level`
+
+### `LearningPath`
+
+* `id` (PK)
+* `skill_id` (FK → Skill)
+* `name`
+* `description`
+
+### `PathStep`
+
+* `id` (PK)
+* `path_id` (FK → LearningPath)
+* `step_type` (Course, Quiz, Exercise, Exam Registration, Exam Completion)
+* `description`
+* `order_number`
+
+### `UserPathProgress`
+
+* `id` (PK)
+* `user_id` (FK → User)
+* `step_id` (FK → PathStep)
+* `status` (Not Started, In Progress, Completed)
+* `completion_date`
+
+### `Course`
+
+* `id` (PK)
+* `provider` (Coursera, Pluralsight, OutSystems, Internal)
+* `title`
+* `url`
+* `skill_id` (FK → Skill)
+* `estimated_hours`
+
+---
+
+## 🔹 Functional Requirements (FR)
+
+1. **User Management** – Employees register/login, admins manage roles.
+2. **Skill Management** – Employees select skills, admins add/edit skills.
+3. **Learning Paths** – Each skill has a structured path with ordered steps.
+4. **Progress Tracking** – Users mark steps complete, see progress bars.
+5. **Recommendations** – Suggest courses/certs per skill.
+6. **Reporting** – Employee dashboards + admin-level analytics.
+7. **Notifications** – Reminders for pending steps/certs.
+
+---
+
+## 🔹 Non-Functional Requirements (NFR)
+
+* **Performance:** Fast page load (<3s) with 25 concurrent users.
+* **Scalability:** Handle 100–200 users as company grows.
+* **Security:** HTTPS, role-based access control.
+* **Reliability:** 99% uptime, regular DB backups.
+* **Usability:** Simple UI, responsive design, progress visualization.
+* **Maintainability:** Modular code, REST API endpoints for data.
+
+---
+
+## 🔹 Development Phases
+
+1. **Setup:** Flask/Django + SQLAlchemy + database schema.
+2. **Core Features:** User auth, skill selection, learning paths.
+3. **Tracking:** Progress checklists + dashboard.
+4. **Recommendations & Reports:** Suggest courses, manager views.
+5. **Enhancements:** Notifications, external API integration (Coursera, OutSystems).
+
+---
+
+🎯 **Goal:** Generate boilerplate code (Flask/Django + SQLAlchemy models + basic CRUD APIs + simple frontend pages). Include migrations (Alembic if Flask). Scaffold endpoints for:
+
+* `/register`, `/login`, `/skills`, `/learning-paths`, `/progress`
+
+---
+
+

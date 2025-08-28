@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">
+        <i class="fas fa-route"></i> {{ path.name }}
+    </h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="{{ url_for('main.learning_paths') }}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Paths
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>Learning Steps</h5>
+            </div>
+            <div class="card-body">
+                {% if steps %}
+                <div class="list-group">
+                    {% for step in steps %}
+                    {% set progress = user_progress.get(step.id) %}
+                    <div class="list-group-item 
+                        {% if progress and progress.status == 'Completed' %}step-completed
+                        {% elif progress and progress.status == 'In Progress' %}step-in-progress
+                        {% else %}step-not-started{% endif %}">
+                        
+                        <div class="d-flex w-100 justify-content-between align-items-center">
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="badge me-2">{{ step.order_number }}</span>
+                                    <h6 class="mb-0">{{ step.title }}</h6>
+                                </div>
+                                
+                                {% if step.description %}
+                                <p class="mb-2 text-muted">{{ step.description }}</p>
+                                {% endif %}
+                                
+                                <div class="d-flex align-items-center">
+                                    <span class="badge bg-secondary me-2">{{ step.step_type }}</span>
+                                    {% if step.estimated_hours %}
+                                    <small class="text-muted me-3">
+                                        <i class="fas fa-clock"></i> {{ step.estimated_hours }}h
+                                    </small>
+                                    {% endif %}
+                                    {% if step.url %}
+                                    <a href="{{ step.url }}" target="_blank" class="btn btn-sm btn-outline-primary me-2">
+                                        <i class="fas fa-external-link-alt"></i> Open
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="ms-3">
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary
+                                        {% if not progress or progress.status == 'Not Started' %}active{% endif %}"
+                                        onclick="updateProgress({{ step.id }}, 'Not Started')">
+                                        <i class="fas fa-circle"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-warning
+                                        {% if progress and progress.status == 'In Progress' %}active{% endif %}"
+                                        onclick="updateProgress({{ step.id }}, 'In Progress')">
+                                        <i class="fas fa-play-circle"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-success
+                                        {% if progress and progress.status == 'Completed' %}active{% endif %}"
+                                        onclick="updateProgress({{ step.id }}, 'Completed')">
+                                        <i class="fas fa-check-circle"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        {% if progress and progress.notes %}
+                        <div class="mt-2">
+                            <small class="text-muted">
+                                <i class="fas fa-sticky-note"></i> {{ progress.notes }}
+                            </small>
+                        </div>
+                        {% endif %}
+                        
+                        {% if progress and progress.completion_date %}
+                        <div class="mt-2">
+                            <small class="text-success">
+                                <i class="fas fa-check"></i> Completed on {{ progress.completion_date.strftime('%B %d, %Y') }}
+                            </small>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-list fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">No steps defined for this learning path yet.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h6><i class="fas fa-info-circle"></i> Path Information</h6>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>Skill:</strong> {{ path.skill.name }}
+                </div>
+                <div class="mb-3">
+                    <strong>Category:</strong> {{ path.skill.category }}
+                </div>
+                <div class="mb-3">
+                    <strong>Level:</strong> {{ path.proficiency_level }}
+                </div>
+                {% if path.estimated_hours %}
+                <div class="mb-3">
+                    <strong>Estimated Time:</strong> {{ path.estimated_hours }} hours
+                </div>
+                {% endif %}
+                
+                {% if path.description %}
+                <div class="mb-3">
+                    <strong>Description:</strong>
+                    <p class="text-muted small">{{ path.description }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6><i class="fas fa-chart-pie"></i> Progress Summary</h6>
+            </div>
+            <div class="card-body">
+                {% set completed_count = user_progress.values() | list | selectattr('status', 'equalto', 'Completed') | list | length %}
+                {% set in_progress_count = user_progress.values() | list | selectattr('status', 'equalto', 'In Progress') | list | length %}
+                {% set total_steps = steps | length %}
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Progress</span>
+                        <span>{{ completed_count }}/{{ total_steps }}</span>
+                    </div>
+                    <div class="progress progress-bar-custom">
+                        <div class="progress-bar bg-success" role="progressbar" 
+                             style="width: {% if total_steps > 0 %}{{ (completed_count / total_steps * 100) }}{% else %}0{% endif %}%">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div class="text-success h5">{{ completed_count }}</div>
+                        <small class="text-muted">Completed</small>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-warning h5">{{ in_progress_count }}</div>
+                        <small class="text-muted">In Progress</small>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-muted h5">{{ total_steps - completed_count - in_progress_count }}</div>
+                        <small class="text-muted">Not Started</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function updateProgress(stepId, status) {
+    fetch(`/api/progress/${stepId}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            status: status
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.message) {
+            location.reload();
+        } else {
+            alert('Error updating progress: ' + data.error);
+        }
+    })
+    .catch(error => {
+        alert('Error updating progress');
+        console.error('Error:', error);
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section bg-primary text-white py-5 mb-5 rounded">
+    <div class="container text-center">
+        <h1 class="display-4 mb-4">
+            <i class="fas fa-graduation-cap"></i> Certification Planner
+        </h1>
+        <p class="lead mb-4">
+            Track your learning journey and achieve your professional certifications
+        </p>
+        {% if not current_user.is_authenticated %}
+        <div class="mt-4">
+            <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-lg me-3">Get Started</a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg">Login</a>
+        </div>
+        {% else %}
+        <div class="mt-4">
+            <a href="{{ url_for('main.dashboard') }}" class="btn btn-light btn-lg">Go to Dashboard</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-bullseye fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Set Learning Goals</h5>
+                    <p class="card-text">
+                        Choose skills you want to develop and set target proficiency levels.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-route fa-3x text-success mb-3"></i>
+                    <h5 class="card-title">Follow Learning Paths</h5>
+                    <p class="card-text">
+                        Get structured learning paths with courses, exercises, and certifications.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-chart-line fa-3x text-warning mb-3"></i>
+                    <h5 class="card-title">Track Progress</h5>
+                    <p class="card-text">
+                        Monitor your learning progress and celebrate achievements.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-lg-8 mx-auto text-center">
+            <h3 class="mb-4">Popular Skills Categories</h3>
+            <div class="row">
+                <div class="col-sm-6 col-md-3 mb-3">
+                    <div class="badge bg-primary p-3 w-100">
+                        <i class="fas fa-code"></i> Frontend
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-3 mb-3">
+                    <div class="badge bg-success p-3 w-100">
+                        <i class="fas fa-server"></i> Backend
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-3 mb-3">
+                    <div class="badge bg-warning p-3 w-100">
+                        <i class="fas fa-cloud"></i> Cloud
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-3 mb-3">
+                    <div class="badge bg-info p-3 w-100">
+                        <i class="fas fa-tools"></i> DevOps
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

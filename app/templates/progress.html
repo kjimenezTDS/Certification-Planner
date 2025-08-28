@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">
+        <i class="fas fa-chart-line"></i> My Progress
+    </h1>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Learning Progress</h5>
+            </div>
+            <div class="card-body">
+                {% if progress_records %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Step</th>
+                                <th>Learning Path</th>
+                                <th>Skill</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Started</th>
+                                <th>Completed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for progress in progress_records %}
+                            <tr class="
+                                {% if progress.status == 'Completed' %}table-success
+                                {% elif progress.status == 'In Progress' %}table-warning
+                                {% else %}table-light{% endif %}">
+                                <td>
+                                    <strong>{{ progress.step.title }}</strong>
+                                    {% if progress.step.description %}
+                                    <br><small class="text-muted">{{ progress.step.description[:80] }}...</small>
+                                    {% endif %}
+                                </td>
+                                <td>{{ progress.step.learning_path.name }}</td>
+                                <td>
+                                    <span class="badge bg-info">{{ progress.step.learning_path.skill.name }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ progress.step.step_type }}</span>
+                                </td>
+                                <td>
+                                    {% if progress.status == 'Completed' %}
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check-circle"></i> {{ progress.status }}
+                                    </span>
+                                    {% elif progress.status == 'In Progress' %}
+                                    <span class="badge bg-warning">
+                                        <i class="fas fa-play-circle"></i> {{ progress.status }}
+                                    </span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">
+                                        <i class="fas fa-circle"></i> {{ progress.status }}
+                                    </span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if progress.started_at %}
+                                    {{ progress.started_at.strftime('%m/%d/%Y') }}
+                                    {% else %}
+                                    <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if progress.completion_date %}
+                                    <span class="text-success">
+                                        {{ progress.completion_date.strftime('%m/%d/%Y') }}
+                                    </span>
+                                    {% else %}
+                                    <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% if progress.notes %}
+                            <tr class="table-light">
+                                <td colspan="7">
+                                    <small class="text-muted">
+                                        <i class="fas fa-sticky-note"></i> Notes: {{ progress.notes }}
+                                    </small>
+                                </td>
+                            </tr>
+                            {% endif %}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-chart-line fa-4x text-muted mb-4"></i>
+                    <h4 class="text-muted">No Progress Recorded Yet</h4>
+                    <p class="text-muted mb-4">
+                        Start learning by adding skills and following learning paths to see your progress here.
+                    </p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <a href="{{ url_for('main.skills') }}" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Skills
+                        </a>
+                        <a href="{{ url_for('main.learning_paths') }}" class="btn btn-outline-primary">
+                            <i class="fas fa-route"></i> View Learning Paths
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if progress_records %}
+<div class="row mt-4">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h6><i class="fas fa-filter"></i> Filter Options</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <select class="form-select" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="Completed">Completed</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Not Started">Not Started</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <select class="form-select" id="skillFilter">
+                            <option value="">All Skills</option>
+                            {% set skills = progress_records | map(attribute='step.learning_path.skill.name') | unique | list %}
+                            {% for skill in skills %}
+                            <option value="{{ skill }}">{{ skill }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h6><i class="fas fa-chart-pie"></i> Progress Statistics</h6>
+            </div>
+            <div class="card-body">
+                {% set completed = progress_records | selectattr('status', 'equalto', 'Completed') | list | length %}
+                {% set in_progress = progress_records | selectattr('status', 'equalto', 'In Progress') | list | length %}
+                {% set not_started = progress_records | selectattr('status', 'equalto', 'Not Started') | list | length %}
+                {% set total = progress_records | length %}
+                
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div class="text-success h4">{{ completed }}</div>
+                        <small class="text-muted">Completed</small>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-warning h4">{{ in_progress }}</div>
+                        <small class="text-muted">In Progress</small>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-muted h4">{{ not_started }}</div>
+                        <small class="text-muted">Not Started</small>
+                    </div>
+                </div>
+                
+                <div class="mt-3">
+                    <div class="progress progress-bar-custom">
+                        <div class="progress-bar bg-success" role="progressbar" 
+                             style="width: {% if total > 0 %}{{ (completed / total * 100) }}{% else %}0{% endif %}%">
+                        </div>
+                    </div>
+                    <div class="text-center mt-2">
+                        <small class="text-muted">
+                            Overall Completion: {% if total > 0 %}{{ "%.1f"|format(completed / total * 100) }}%{% else %}0%{% endif %}
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('statusFilter')?.addEventListener('change', function() {
+    filterTable();
+});
+
+document.getElementById('skillFilter')?.addEventListener('change', function() {
+    filterTable();
+});
+
+function filterTable() {
+    const statusFilter = document.getElementById('statusFilter').value;
+    const skillFilter = document.getElementById('skillFilter').value;
+    const rows = document.querySelectorAll('tbody tr');
+    
+    rows.forEach(row => {
+        const statusCell = row.cells[4]?.textContent.trim();
+        const skillCell = row.cells[2]?.textContent.trim();
+        
+        const statusMatch = !statusFilter || statusCell.includes(statusFilter);
+        const skillMatch = !skillFilter || skillCell.includes(skillFilter);
+        
+        if (statusMatch && skillMatch) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+}
+</script>
+{% endblock %}

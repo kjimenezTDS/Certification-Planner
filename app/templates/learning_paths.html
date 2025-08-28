@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">
+        <i class="fas fa-route"></i> Learning Paths
+    </h1>
+</div>
+
+<div class="row">
+    {% if paths %}
+        {% for path in paths %}
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ path.name }}</h5>
+                    <p class="card-text">{{ path.description or 'No description available' }}</p>
+                    
+                    <div class="row">
+                        <div class="col-6">
+                            <small class="text-muted">
+                                <i class="fas fa-signal"></i> {{ path.proficiency_level }}
+                            </small>
+                        </div>
+                        <div class="col-6">
+                            {% if path.estimated_hours %}
+                            <small class="text-muted">
+                                <i class="fas fa-clock"></i> {{ path.estimated_hours }}h
+                            </small>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <span class="badge bg-info">{{ path.skill.category }}</span>
+                        <span class="badge bg-secondary">{{ path.skill.name }}</span>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <a href="{{ url_for('main.learning_path_detail', path_id=path.id) }}" 
+                           class="btn btn-primary">
+                            <i class="fas fa-eye"></i> View Path
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="fas fa-route fa-4x text-muted mb-4"></i>
+                <h4 class="text-muted">No Learning Paths Available</h4>
+                <p class="text-muted mb-4">
+                    Learning paths will appear here once you add skills to your profile.
+                </p>
+                <a href="{{ url_for('main.skills') }}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add Skills First
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% if paths %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h6><i class="fas fa-info-circle"></i> Learning Path Guide</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6 class="text-primary">Step Types</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-book text-primary"></i> Courses</li>
+                            <li><i class="fas fa-question-circle text-warning"></i> Quizzes</li>
+                            <li><i class="fas fa-code text-info"></i> Exercises</li>
+                            <li><i class="fas fa-certificate text-success"></i> Certifications</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-success">Progress Status</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-circle text-muted"></i> Not Started</li>
+                            <li><i class="fas fa-play-circle text-warning"></i> In Progress</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Completed</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-info">Tips</h6>
+                        <ul class="list-unstyled">
+                            <li>Follow the recommended order</li>
+                            <li>Complete all prerequisites</li>
+                            <li>Track your progress regularly</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

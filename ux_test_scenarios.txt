@@ -1,0 +1,238 @@
+UX TESTING SCENARIOS - CERTIFICATION PLANNER
+=====================================================
+
+As a human UX tester, here are comprehensive scenarios to test the certification planner feature, 
+sorted by highest priority:
+
+=== HIGH PRIORITY SCENARIOS ===
+
+1. FIRST-TIME USER ONBOARDING FLOW
+   - Visit landing page without account
+   - Navigate through registration process
+   - Complete profile setup with department/role
+   - Add first skill to profile
+   - View dashboard for first time
+   - Understand what to do next
+
+2. CORE USER JOURNEY: SKILL TO COMPLETION
+   - Login as employee
+   - Browse available skills
+   - Add JavaScript skill (Beginner → Advanced)
+   - Find and start JavaScript learning path
+   - Mark first step as "In Progress"
+   - Complete first step, mark as "Completed"
+   - View updated progress on dashboard
+   - Continue through entire learning path
+
+3. AUTHENTICATION & SECURITY
+   - Register with invalid email formats
+   - Try weak passwords
+   - Login with wrong credentials
+   - Test session persistence across browser tabs
+   - Logout and verify session cleared
+   - Try accessing protected pages when logged out
+
+4. DASHBOARD FUNCTIONALITY
+   - View dashboard with no skills (empty state)
+   - View dashboard with 1 skill added
+   - View dashboard with multiple skills and progress
+   - Check progress statistics accuracy
+   - Navigate to different sections from dashboard
+   - Verify all quick actions work
+
+5. SKILL MANAGEMENT WORKFLOW
+   - Browse skills by category
+   - Search/filter skills
+   - Add skill with different proficiency levels
+   - Try adding duplicate skill (should fail gracefully)
+   - View "My Skills" section
+   - Understand skill progression (Beginner → Intermediate → Advanced)
+
+=== MEDIUM PRIORITY SCENARIOS ===
+
+6. LEARNING PATH NAVIGATION
+   - Access learning paths from multiple entry points
+   - View learning path with no user skills (empty state)
+   - View learning path details page
+   - Understand step types (Course, Quiz, Exercise, Exam)
+   - Navigate between different learning paths
+   - Use "Back to Paths" navigation
+
+7. PROGRESS TRACKING DETAILED TESTING
+   - Mark steps as Not Started, In Progress, Completed
+   - View progress changes reflected immediately
+   - Check progress statistics update correctly
+   - Filter progress by status and skill
+   - View detailed progress history
+   - Understand progress visualization
+
+8. COURSE RECOMMENDATIONS
+   - View recommendations for different skills
+   - Click external course links
+   - Understand course difficulty levels
+   - Compare different course providers
+   - Navigate from recommendations to learning paths
+
+9. RESPONSIVE DESIGN TESTING
+   - Test on mobile phone (portrait/landscape)
+   - Test on tablet
+   - Test on desktop (various screen sizes)
+   - Check navigation menu behavior
+   - Verify form usability on small screens
+   - Test touch interactions vs mouse
+
+10. ERROR HANDLING & EDGE CASES
+    - Submit forms with missing required fields
+    - Try to access non-existent learning paths
+    - Test with slow/unreliable internet connection
+    - Submit invalid API requests
+    - Handle server errors gracefully
+    - Test browser back/forward buttons
+
+=== MEDIUM-LOW PRIORITY SCENARIOS ===
+
+11. ADMIN USER EXPERIENCE
+    - Login as admin user
+    - View admin-specific features (if any)
+    - Understand difference between admin/employee views
+    - Test admin permissions
+
+12. MULTI-SKILL LEARNING PATHS
+    - Add multiple skills from same category
+    - Add skills from different categories
+    - Manage multiple learning paths simultaneously
+    - Understand progress across multiple skills
+    - Prioritize between different learning goals
+
+13. DATA PERSISTENCE & RELIABILITY
+    - Add progress, close browser, return later
+    - Test data persistence across sessions
+    - Verify no data loss during navigation
+    - Test concurrent usage scenarios
+
+14. FORM VALIDATION & USER FEEDBACK
+    - Test all form validation messages
+    - Verify success/error message clarity
+    - Test form field focus and tab order
+    - Check accessibility of error messages
+    - Verify helpful validation feedback
+
+15. LEARNING PATH COMPLETION SCENARIOS
+    - Complete entire learning path
+    - View completion status
+    - Understand what happens after completion
+    - Access completed learning path again
+    - Certificate/achievement recognition (if implemented)
+
+=== LOW PRIORITY SCENARIOS ===
+
+16. ADVANCED SKILL SCENARIOS
+    - Add 10+ skills to profile
+    - Test performance with many skills
+    - Navigate large skill lists
+    - Understand skill categorization
+
+17. LONG LEARNING PATH TESTING
+    - Test learning path with many steps (10+)
+    - Scroll behavior in step lists
+    - Progress tracking across long paths
+    - Navigation within long paths
+
+18. BROWSER COMPATIBILITY
+    - Test on Chrome, Firefox, Safari, Edge
+    - Test JavaScript functionality across browsers
+    - Verify CSS rendering consistency
+    - Test form submission across browsers
+
+19. ACCESSIBILITY TESTING
+    - Test keyboard navigation
+    - Check screen reader compatibility
+    - Verify color contrast ratios
+    - Test with browser zoom (150%, 200%)
+    - Check focus indicators
+
+20. PERFORMANCE TESTING
+    - Page load times on slow connections
+    - Response time for API calls
+    - Behavior with large datasets
+    - Memory usage during extended sessions
+
+=== USABILITY TESTING QUESTIONS ===
+
+For each scenario, evaluate:
+
+CLARITY & UNDERSTANDING:
+- Is it immediately clear what this page/feature does?
+- Can users understand how to proceed without instructions?
+- Are the labels and terminology familiar to the target audience?
+- Is the information hierarchy clear?
+
+EFFICIENCY:
+- Can users complete tasks quickly?
+- Are there unnecessary steps in any workflow?
+- Do users get lost or confused during task completion?
+- Are the most common actions easily accessible?
+
+ERROR PREVENTION & RECOVERY:
+- Are users prevented from making obvious mistakes?
+- When errors occur, are the messages helpful?
+- Can users easily recover from errors?
+- Are destructive actions clearly marked and confirmed?
+
+SATISFACTION:
+- Does the interface feel professional and trustworthy?
+- Are the visual elements pleasing and consistent?
+- Do users feel confident using the system?
+- Would users want to return and continue using the application?
+
+MOBILE EXPERIENCE:
+- Are touch targets appropriately sized?
+- Is text readable without zooming?
+- Are forms easy to fill out on mobile?
+- Is navigation intuitive on small screens?
+
+=== SUCCESS CRITERIA ===
+
+HIGH PRIORITY (Must Pass):
+- 95% of users can register and add their first skill within 3 minutes
+- 90% of users can start a learning path within 5 minutes of adding a skill
+- 85% of users can mark progress and see updates immediately
+- 100% of authentication flows work correctly
+- 0% data loss during normal usage
+
+MEDIUM PRIORITY (Should Pass):
+- 80% of users find learning paths relevant and helpful
+- Users can complete core workflows without help documentation
+- Mobile experience is fully functional (may be slower)
+- Error messages are clear and actionable
+
+LOW PRIORITY (Nice to Have):
+- Advanced features work smoothly
+- Performance is excellent under all conditions
+- Accessibility meets WCAG guidelines
+- Works perfectly across all browsers
+
+=== TESTING ENVIRONMENTS ===
+
+DEVICES TO TEST:
+- Desktop: Windows 10/11, macOS
+- Mobile: iPhone (Safari), Android (Chrome)
+- Tablet: iPad, Android tablet
+
+BROWSERS TO TEST:
+- Primary: Chrome, Firefox, Safari, Edge
+- Secondary: Mobile browsers
+
+NETWORK CONDITIONS:
+- High-speed WiFi
+- Slow 3G connection
+- Intermittent connectivity
+
+USER TYPES:
+- Tech-savvy employees
+- Non-technical employees  
+- Managers/admins
+- New hires vs experienced employees
+
+This comprehensive testing approach ensures the certification planner provides 
+an excellent user experience for all stakeholder types and usage scenarios.
